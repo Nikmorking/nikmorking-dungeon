@@ -1,0 +1,14 @@
+{
+  "$Comment": "Default SpawnNPC entity - spawns a Sheep as a placeholder. Items should override via InteractionVars.",
+  "Type": "SpawnNPC",
+  "EntityId": "Golem_Firesteel",
+  "SpawnOffset": {
+    "X": 0,
+    "Y": 0.5,
+    "Z": 0
+  },
+  "UseLatestTarget": true,
+  "Rules": {
+    "BlockingBypass": ""
+  }
+}

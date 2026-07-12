@@ -1,0 +1,91 @@
+{
+  "Version": 4,
+  "UUID": {
+    "$binary": "jNWvDCHjQkKent2Lg0v33Q==",
+    "$type": "04"
+  },
+  "DisplayName": "Dungeon 1",
+  "Seed": 1588599145664,
+  "SpawnProvider": {
+    "Id": "Global",
+    "SpawnPoint": {
+      "X": -32.5,
+      "Y": 175.0,
+      "Z": 94.5,
+      "Pitch": 0.0,
+      "Yaw": 180.0,
+      "Roll": 0.0
+    }
+  },
+  "WorldGen": {
+    "Type": "Void",
+    "Tint": "#578a24",
+    "Environment": "Env_Zone1_Forests"
+  },
+  "WorldMap": {
+    "Type": "Disabled"
+  },
+  "ChunkStorage": {
+    "Type": "Hytale"
+  },
+  "ChunkConfig": {},
+  "IsTicking": true,
+  "IsBlockTicking": true,
+  "IsPvpEnabled": false,
+  "IsFallDamageEnabled": true,
+  "IsGameTimePaused": false,
+  "GameTime": "0001-01-01T07:00:00Z",
+  "ClientEffects": {
+    "SunHeightPercent": 100.0,
+    "SunAngleDegrees": 0.0,
+    "BloomIntensity": 0.30000001192092896,
+    "BloomPower": 8.0,
+    "SunIntensity": 0.25,
+    "SunshaftIntensity": 0.30000001192092896,
+    "SunshaftScaleFactor": 4.0
+  },
+  "RequiredPlugins": {},
+  "GameMode": "Adventure",
+  "IsSpawningNPC": true,
+  "IsSpawnMarkersEnabled": true,
+  "IsAllNPCFrozen": false,
+  "GameplayConfig": "Default_Instance",
+  "IsCompassUpdating": true,
+  "IsSavingPlayers": true,
+  "IsSavingChunks": true,
+  "SaveNewChunks": true,
+  "IsUnloadingChunks": true,
+  "IsObjectiveMarkersEnabled": true,
+  "DeleteOnUniverseStart": false,
+  "DeleteOnRemove": true,
+  "DisabledFluidTickers": [],
+  "ResourceStorage": {
+    "Type": "Hytale"
+  },
+  "Plugin": {
+    "Instance": {
+      "RemovalConditions": [
+        {
+          "Type": "WorldEmpty",
+          "TimeoutSeconds": 300.0
+        }
+      ],
+      "ReturnPoint": {
+        "World": {
+          "$binary": "9x1SWSz3SyqEbAmHwvXA/g==",
+          "$type": "04"
+        },
+        "ReturnPoint": {
+          "X": 117.72139739990234,
+          "Y": 383.5475158691406,
+          "Z": 171.28793334960938,
+          "Pitch": -0.834999144077301,
+          "Yaw": -1.8905518054962158,
+          "Roll": 0.0
+        },
+        "ReturnOnReconnect": false
+      },
+      "PreventReconnection": false
+    }
+  }
+}

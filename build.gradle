@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.gradle.plugin.idea-ext' version '1.3'
+}
+import groovy.json.JsonSlurper
+import groovy.json.JsonOutput
+
+// Далее идет остальной код (plugins, group, version и твои таски)
+ext {
+    hytaleHome = "/home/nikmorking/.var/app/com.hypixel.HytaleLauncher/data/Hytale/"
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// Quiet warnings about missing Javadocs.
+javadoc {
+    options.addStringOption('Xdoclint:-missing', '-quiet')
+}
+
+// Adds the Hytale server as a build dependency, allowing you to reference and
+// compile against their code. This requires you to have Hytale installed using
+// the official launcher for now.
+dependencies {
+    // Используем compileOnly, чтобы НЕ вшивать ядро сервера в плагин
+    compileOnly(files("$hytaleHome/install/release/package/game/latest/Server/HytaleServer.jar"))
+    
+    // Используем implementation, чтобы ShadowJar ЗАБРАЛ библиотеку внутрь вашего плагина
+}
+
+// Create the working directory to run the server if it does not already exist.
+def serverRunDir = file("$projectDir/run")
+if (!serverRunDir.exists()) {
+    serverRunDir.mkdirs()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    // Говорим Java 26 скомпилировать код так, чтобы он работал на Java 25
+    options.release.set(25)
+}
+// Creates a run configuration in IDEA that will run the Hytale server with
+// your plugin and the default assets.
+idea.project.settings.runConfigurations {
+    'HytaleServer'(org.jetbrains.gradle.ext.Application) {
+        mainClass = 'com.hypixel.hytale.Main'
+        moduleName = project.idea.module.name + '.main'
+        programParameters = "--allow-op --assets=$hytaleHome/install/$patchline/package/game/latest/Assets.zip"
+        if (includes_pack.toBoolean()) {
+            programParameters += " --mods=${sourceSets.main.java.srcDirs.first().parentFile.absolutePath}"
+        }
+        if (load_user_mods.toBoolean()) {
+            programParameters += " --mods=$hytaleHome/UserData/Mods"
+        }
+        if (use_insecure_auth.toBoolean()) {
+            programParameters += " --auth-mode=insecure"
+        }
+        workingDirectory = serverRunDir.absolutePath
+    }
+}

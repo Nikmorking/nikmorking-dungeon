@@ -1,0 +1,8 @@
+{
+  "Interactions": [
+    {
+      "Type": "RemoveEntity",
+      "Entity": "Target"
+    }
+  ]
+}

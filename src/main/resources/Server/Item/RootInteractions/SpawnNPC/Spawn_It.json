@@ -1,0 +1,11 @@
+{
+  "Interactions": [
+    {
+      "Type": "SpawnNPC",
+      "EntityId": "Skelet_On",
+      "SpawnOffset": {
+        "Y": 10
+      }
+    }
+  ]
+}

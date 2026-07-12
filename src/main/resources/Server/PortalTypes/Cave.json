@@ -1,0 +1,22 @@
+{
+  "InstanceId": "Dungeon_1",
+  "Description": {
+    "DisplayName": "Dungeon",
+    "FlavorText": "Use key to open chest",
+    "ThemeColor": "#81fdedff",
+    "SplashImage": "DefaultArtwork.png",
+    "Tips": [
+      " <color is=\"#288c0b\">To open the chest, get closer to it or step on to it.</color> "
+    ]
+  },
+  "Spawn": {
+    "SpawnReturnPortal": true,
+    "SpawnProviderOverride": {
+      "SpawnPoint": {
+        "X": -32,
+        "Y": 177,
+        "Z": 99
+      }
+    }
+  }
+}

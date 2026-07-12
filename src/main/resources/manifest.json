@@ -1,0 +1,22 @@
+{
+  "Group": "nikmorking",
+  "Name": "Nikmorking Dungeon",
+  "Version": "0.0.1",
+  "Description": "Dungeon dimension and portal key. Send 'start' in chat to take recipe",
+  "Authors": [
+    {
+      "Name": "nikmorking",
+      "Email": "nikmorking.stream@gmail.com",
+      "Url": "https://www.curseforge.com/members/nikmorking/projects"
+    }
+  ],
+  "Website": "https://www.curseforge.com/members/nikmorking/projects",
+  "Main": "org.example.plugin.ExamplePlugin",
+  "ServerVersion": ">=0.5.6 <0.6.0",
+  "Dependencies": {},
+  "OptionalDependencies": {},
+  "LoadBefore": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true,
+  "SubPlugins": []
+}
